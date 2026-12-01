@@ -179,7 +179,7 @@ def update_code_repo_status(config, params):
     payload = {"status": status}
     MK = MakeRestApiCall(config=config)
     endpoint = "/code_repos/{0}".format(params.pop("repo_id"))
-    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, data=payload)
+    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, json_data=payload)
     return response
 
 
@@ -206,7 +206,7 @@ def update_rogue_app_exposure_status(config, params):
     payload = {"status": status}
     MK = MakeRestApiCall(config=config)
     endpoint = "/rogue_apps/{0}".format(params.pop("rogue_app_exposure_id"))
-    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, data=payload)
+    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, json_data=payload)
     return response
 
 
@@ -215,7 +215,7 @@ def update_social_media_threat_status(config, params):
     payload = {"status": status}
     MK = MakeRestApiCall(config=config)
     endpoint = "/social_media_threats/{0}".format(params.pop("social_media_threat_id"))
-    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, data=payload)
+    response = MK.make_request(endpoint=endpoint, method="PATCH", params=params, json_data=payload)
     return response
 
 def get_resource_comments(config, params):
